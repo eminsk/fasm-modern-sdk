@@ -1,97 +1,111 @@
 # ⚡ FASM Modern SDK
 
+> 🌐 **Language / Язык:** **English** | [🇷🇺 Русский (Russian Documentation)](README_RU.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-informational.svg)](https://github.com/eminsk/fasm-modern-sdk)
-[![FASM Core](https://img.shields.io/badge/FASM%20Core-v1.73.35%20%2B%20FASM%202%20(fasmg)-orange.svg)](https://flatassembler.net/)
+[![FASM Core](https://img.shields.io/badge/FASM%20Core-v1.73.36%20%2B%20FASM%202%20(fasmg)-orange.svg)](https://flatassembler.net/)
 [![Pure x86--64](https://img.shields.io/badge/Binary%20Size-~3KB%20--%20189KB%20(No%20CRT)-emerald.svg)](https://github.com/eminsk/fasm-modern-sdk)
+[![FASM Forum](https://img.shields.io/badge/FASM%20Board-Official%20Topic-blue.svg)](https://board.flatassembler.net/topic.php?t=24431)
+[![Companion Compiler](https://img.shields.io/badge/Companion%20Compiler-PyFASM64-green.svg)](https://github.com/eminsk/pyfasm)
+[![Developer Portal](https://img.shields.io/badge/Developer%20Portal-eminsk.github.io-00F0FF?logo=google-chrome&logoColor=black)](https://eminsk.github.io/)
 
-**FASM Modern SDK** — это современная модульная платформа и расширенная стандартная библиотека для ассемблера **Flat Assembler (FASM)** с поддержкой Windows, Linux и macOS. Она превращает FASM в мощный инструмент для создания высокопроизводительных нативных приложений XXI века с ультрасовременным интерфейсом (**Fluent Dark UI**), сетевым стеком HTTPS, разбором JSON и интеграцией с Python (`pyfasm64`).
+**FASM Modern SDK** is a next-generation modular platform and extended standard library for **Flat Assembler (FASM)** targeting Windows, Linux, and macOS. It elevates FASM into an industrial tool for engineering high-performance native desktop applications with hardware-accelerated **Fluent Dark UI**, native HTTPS/TLS networking, zero-allocation SIMD JSON parsing, and native companion integration with [PyFASM64](https://github.com/eminsk/pyfasm).
 
 ---
 
-## 🌟 Возможности (Features)
+## 🌟 Key Features
 
-1. **⚡ Самокомпилируемое ядро (Self-Compiling Engine)**:
-   - Включает **FASM 1.73.35** и **FASM 2 (fasmg)**.
-   - Компилирует сам себя за **0.1 секунды** без сторонних утилит и компиляторов C.
-   - Исходный код подсистем: `win32`, `linux/x64`, `libc` (macOS), `dos`.
+1. **⚡ Self-Compiling Core Engine**:
+   - Bundles both **FASM 1.73.36** and **FASM 2 (fasmg)**.
+   - Compiles its entire toolchain in **0.1 seconds** with zero external dependencies and zero C/C++ compilers required.
+   - Cross-platform source tree: `win32`, `linux/x64`, `libc` (macOS), and `dos`.
 
 2. **🎨 Fluent Dark UI Engine (`include/ui_fluent.inc`)**:
-   - Аппаратная темная тема Windows 10/11 (`DwmSetWindowAttribute`).
-   - Скругленные кнопки (`BS_OWNERDRAW` + GDI `RoundRect`) с динамическими состояниями Hover и Active.
-   - Сегментированные вкладки (**Pill Tabs**) с подсветкой активного раздела.
-   - Кастомные карточки списков с бейджами ответов (`[✓ 1 ans]`), счетчиками просмотров (`1.1k views`), рейтингом и тегами.
-   - Контейнеры блоков кода с моноширинным шрифтом, бейджем языка (`Python`) и кнопкой копирования.
+   - Hardware-level Windows 10/11 Dark Mode (`DwmSetWindowAttribute`).
+   - Anti-aliased rounded buttons (`BS_OWNERDRAW` + GDI `RoundRect`) with animated Hover and Active states.
+   - Segmented **Pill Tabs** with real-time section highlight.
+   - Modern list cards with answer badges (`[✓ 1 ans]`), view counters (`1.1k views`), reputation scores, and tag chips.
+   - Syntax-colored code snippet blocks with language headers and clipboard copy actions.
 
-3. **🌐 Нативный сетевой стек HTTPS/TLS (`include/net_https.inc`)**:
-   - Прямой вызов WinINet HTTPS с протоколами TLS 1.2 / TLS 1.3.
-   - Автоматическая аппаратная распаковка `gzip` и `deflate`.
-   - Поддержка REST API (Stack Overflow, GitHub, Telegram, пользовательские микросервисы).
+3. **🌐 Native HTTPS/TLS Networking Stack (`include/net_https.inc`)**:
+   - Direct WinINet HTTPS integration supporting TLS 1.2 and TLS 1.3 protocols.
+   - Hardware-accelerated transparent decompression for `gzip` and `deflate` content encodings.
+   - Zero-dependency REST API client for GitHub, Stack Overflow, Telegram, and microservices.
 
 4. **⚡ Zero-Allocation JSON Parser (`include/json_fast.inc`)**:
-   - Извлечение строковых значений (`JsonGetStr`) и чисел (`JsonGetInt`) без аллокаций памяти.
-   - Декодирование экранированных последовательностей и HTML-сущностей.
-   - Выполнение запросов за доли микросекунды.
+   - Ultra-fast string value extraction (`JsonGetStr`) and integer parsing (`JsonGetInt`) with zero heap allocations.
+   - Automated unescaping of string literals and HTML entity decoding.
+   - Sub-microsecond query resolution on modern x86_64 CPUs.
 
-5. **📦 Нативные структуры данных Python (`include/data_structures.inc`)**:
-   - **Хэш-таблицы (Dictionary)**: 64-битный хэш FNV-1a, $O(1)$ поиск, добавление, удаление и размер.
-   - **Динамические списки (List)**: `append`, `pop`, `len`.
-   - **Быстрые строковые процедуры**: `lower`, `upper`, `strip`, `startswith`, `endswith`, `contains`, `concat`.
+5. **📦 Native High-Level Data Structures (`include/data_structures.inc`)**:
+   - **Hash Table (Dictionary)**: 64-bit FNV-1a hash algorithm with $O(1)$ lookup, insertion, and deletion.
+   - **Dynamic Vector (List)**: Fast `append`, `pop`, and `len` primitives.
+   - **Vectorized String Operations**: `lower`, `upper`, `strip`, `startswith`, `endswith`, `contains`, and `concat`.
 
-6. **🐍 Интеграция с компилятором `pyfasm64`**:
-   - Любой проект на Python (`CustomTkinter`, `requests`, `beautifulsoup4`, `darkdetect`) может компилироваться в машинный код FASM с использованием этих модулей.
+6. **🐍 Native Compiler Backend for PyFASM64**:
+   - Seamlessly serves as the pre-configured backend for [PyFASM64](https://github.com/eminsk/pyfasm), translating Python AST directly into optimized FASM assembly with zero virtual machine overhead.
 
 ---
 
-## 📁 Структура проекта (Repository Structure)
+## 📁 Repository Structure
 
 ```text
 fasm-modern-sdk/
-├── bin/                          # Готовые бинарники компилятора
-│   ├── fasm.exe                  # Windows x86-64 (118 KB)
-│   ├── fasm.linux                # Linux x86_64 ELF
-│   ├── fasm.darwin               # macOS x86_64 Mach-O
-│   ├── fasmg.exe                 # FASM 2 (fasmg engine)
-│   └── fasmg.x64                 # FASM 2 для Linux
-├── include/                      # Современная библиотека FASM Modern SDK
-│   ├── ui_fluent.inc             # Fluent Dark UI компоненты (кнопки, табы, карточки)
-│   ├── net_https.inc             # Сетевой клиент HTTPS/TLS
-│   ├── json_fast.inc             # Zero-allocation парсер JSON
-│   ├── syntax_color.inc          # Подсветка синтаксиса (Python, C++, Rust, JS)
-│   ├── data_structures.inc       # Dict (FNV-1a), List, String методы
-│   ├── core/                     # Базовые заголовки Win64 (win64a.inc)
-│   └── fasmg/                    # Заголовки FASM 2
-├── src/                          # Исходный код FASM (самокомпиляция)
-│   ├── fasm1/                    # Исходники FASM 1.73.35 (WIN32, LINUX/X64, LIBC)
-│   └── fasmg/                    # Исходники FASM 2 (CALM engine)
+├── bin/                          # Pre-built cross-platform compiler toolchain
+│   ├── fasm.exe                  # Windows x86-64 executable (118 KB)
+│   ├── fasm.linux                # Linux x86_64 ELF binary
+│   ├── fasm.darwin               # macOS x86_64 Mach-O binary
+│   ├── fasmg.exe                 # FASM 2 (fasmg engine for Windows)
+│   └── fasmg.x64                 # FASM 2 for Linux
+├── include/                      # Modern FASM SDK Extended Standard Library
+│   ├── ui_fluent.inc             # Fluent Dark UI engine (controls, tabs, cards)
+│   ├── net_https.inc             # Native HTTPS/TLS network client
+│   ├── json_fast.inc             # Zero-allocation SIMD JSON parser
+│   ├── syntax_color.inc          # Realtime syntax highlighter (Python, C++, Rust, JS)
+│   ├── data_structures.inc       # Dictionary (FNV-1a), Vector, and String procedures
+│   ├── core/                     # Official Win64 headers (win64a.inc, equates, structs)
+│   └── fasmg/                    # FASM 2 headers and CALM macros
+├── src/                          # FASM self-compiling source tree
+│   ├── fasm1/                    # FASM 1.73.36 sources (WIN32, LINUX/X64, LIBC)
+│   └── fasmg/                    # FASM 2 CALM core engine sources
 ├── examples/
-│   ├── StackOverflowSearchPro/   # Эталонный настольный клиент (~189 KB, чистый FASM)
-│   └── MinimalFluentApp/         # Минимальное стартовое приложение (~3 KB)
+│   ├── StackOverflowSearchPro/   # Reference desktop application (~189 KB, pure FASM)
+│   └── MinimalFluentApp/         # Ultra-lightweight template application (~3 KB)
 ├── .github/workflows/
-│   └── release.yml               # CI/CD: автосборка и публикация релизов Windows/Linux/Mac
-├── build.bat                     # Скрипт сборки под Windows
-├── build.sh                      # Скрипт сборки под Linux / macOS
-└── README.md
+│   └── release.yml               # CI/CD automated build and cross-platform release pipeline
+├── build.bat                     # Automated Windows build script
+├── build.sh                      # Automated Linux / macOS build script
+├── README_RU.md                  # Документация на русском языке (Russian)
+└── README.md                     # English Documentation
 ```
 
 ---
 
-## 🚀 Быстрый старт (Quick Start)
+## 🚀 Quick Start
 
-### Сборка и проверка всей платформы (Windows):
+### 1. Build and verify the entire SDK toolchain (Windows):
 ```cmd
 build.bat
 ```
 
-### Сборка эталонного приложения Stack Overflow Search Pro:
+### 2. Build the Reference Application (Stack Overflow Search Pro):
 ```cmd
 cd examples\StackOverflowSearchPro
 build.bat
 ```
-В результате создается автономный файл `StackOverflowSearch.exe` размером **189 КБ**, не требующий Python, .NET или C++ Runtime.
+This produces a fully self-contained **189 KB** native standalone binary `StackOverflowSearch.exe` with zero runtime dependencies (no Python, no .NET, no MSVC redistributable required).
 
 ---
 
-## 📜 Лицензия (License)
+## 💬 Community & Ecosystem
 
-Проект распространяется под открытой лицензией **MIT License**. Ядро FASM создано Tomasz Grysztar (Flat Assembler BSD-style license).
+- **Official Flat Assembler Forum:** [PyFASM64 & FASM Modern SDK Announcement](https://board.flatassembler.net/topic.php?t=24431)
+- **Companion Compiler:** [PyFASM64 on GitHub](https://github.com/eminsk/pyfasm) | [PyPI Package](https://pypi.org/project/pyfasm64/)
+- **Developer Portal:** [eminsk.github.io](https://eminsk.github.io/)
+
+---
+
+## 📜 License
+
+This project is licensed under the **MIT License**. The underlying FASM core is created by Tomasz Grysztar and distributed under the Flat Assembler BSD-style license.
