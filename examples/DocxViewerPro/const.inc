@@ -1,0 +1,656 @@
+; ============================================================================
+; Word Viewer Pro — Win64 Constants & Control IDs
+; ============================================================================
+
+; Window Styles
+WS_OVERLAPPEDWINDOW = 00CF0000h
+WS_VISIBLE          = 10000000h
+WS_CHILD            = 40000000h
+WS_BORDER           = 00800000h
+WS_VSCROLL          = 00200000h
+WS_HSCROLL          = 00100000h
+WS_CLIPCHILDREN     = 02000000h
+WS_CLIPSIBLINGS     = 04000000h
+WS_EX_CLIENTEDGE    = 00000200h
+
+; Class Styles
+CS_HREDRAW          = 0002h
+CS_VREDRAW          = 0001h
+CS_DBLCLKS          = 0008h
+
+; Button & Edit & Static & Combo Styles
+BS_PUSHBUTTON       = 0000h
+BS_DEFPUSHBUTTON    = 0001h
+BS_AUTOCHECKBOX     = 0003h
+BS_GROUPBOX         = 0007h
+BS_OWNERDRAW        = 000Bh
+BM_GETCHECK         = 00F0h
+BM_SETCHECK         = 00F1h
+BST_UNCHECKED       = 0
+BST_CHECKED         = 1
+GWLP_WNDPROC        = -4
+WM_LBUTTONDBLCLK    = 0203h
+ES_MULTILINE        = 0004h
+ES_AUTOVSCROLL      = 0040h
+ES_AUTOHSCROLL      = 0080h
+ES_READONLY         = 0800h
+ES_WANTRETURN       = 1000h
+ES_NOHIDESEL        = 0100h
+SS_LEFT             = 0000h
+SS_CENTER           = 0001h
+SS_OWNERDRAW        = 000Dh
+SS_NOTIFY           = 0100h
+CBS_SIMPLE          = 0001h
+CBS_DROPDOWN        = 0002h
+CBS_DROPDOWNLIST    = 0003h
+
+; Hit Test Codes
+HTCLIENT            = 1
+HTTRANSPARENT       = -1
+
+; Window Messages
+WM_CREATE           = 0001h
+WM_DESTROY          = 0002h
+WM_SIZE             = 0005h
+WM_SETFOCUS         = 0007h
+WM_SETTEXT          = 000Ch
+WM_SETREDRAW        = 000Bh
+WM_GETTEXT          = 000Dh
+WM_GETTEXTLENGTH    = 000Eh
+WM_PAINT            = 000Fh
+WM_CLOSE            = 0010h
+WM_ERASEBKGND       = 0014h
+WM_SETCURSOR        = 0020h
+WM_DRAWITEM         = 002Bh
+WM_SETFONT          = 0030h
+WM_NOTIFY           = 004Eh
+WM_CAPTURECHANGED   = 0215h
+WM_CONTEXTMENU      = 007Bh
+WM_SETICON          = 0080h
+WM_NCHITTEST        = 0084h
+WM_KEYDOWN          = 0100h
+WM_CHAR             = 0102h
+WM_COMMAND          = 0111h
+WM_VSCROLL          = 0115h
+WM_CTLCOLOREDIT     = 0133h
+WM_CTLCOLORSTATIC   = 0138h
+WM_MOUSEWHEEL       = 020Ah
+WM_UNDO             = 0304h
+WM_CUT              = 0300h
+WM_COPY             = 0301h
+WM_PASTE            = 0302h
+WM_CLEAR            = 0303h
+
+; ScrollBar Styles & Codes
+SBS_VERT            = 0001h
+SB_LINEUP           = 0
+SB_LINEDOWN         = 1
+SB_PAGEUP           = 2
+SB_PAGEDOWN         = 3
+SB_THUMBPOSITION    = 4
+SB_THUMBTRACK       = 5
+SB_TOP              = 6
+SB_BOTTOM           = 7
+SB_ENDSCROLL        = 8
+SB_CTL              = 2
+SIF_RANGE           = 0001h
+SIF_PAGE            = 0002h
+SIF_POS             = 0004h
+SIF_DISABLENOSCROLL = 0008h
+SIF_TRACKPOS        = 0010h
+SIF_ALL             = 001Fh
+EM_GETFIRSTVISIBLELINE = 00CEh
+EM_LINESCROLL       = 00B6h
+
+; Tab Control Messages & Notifications
+TCM_INSERTITEMA     = 1307h
+TCM_GETCURSEL       = 130Bh
+TCM_SETCURSEL       = 130Ch
+TCIF_TEXT           = 0001h
+TCN_SELCHANGE       = -551
+
+; ComboBox Messages & Notifications
+CB_ADDSTRING        = 0143h
+CB_GETCURSEL        = 0147h
+CB_SETCURSEL        = 014Eh
+CB_GETLBTEXT        = 0148h
+CBN_SELCHANGE       = 1
+CBN_KILLFOCUS       = 4
+CBN_EDITCHANGE      = 5
+CBN_SELENDOK        = 9
+
+; StatusBar Messages
+SB_SETTEXTA         = 0401h
+SB_SETPARTS         = 0404h
+
+; Edit / RichEdit Messages
+EM_GETSEL           = 00B0h
+EM_SETSEL           = 00B1h
+EM_REPLACESEL       = 00C2h
+EM_FINDTEXTEXA      = 044Fh
+EM_FINDTEXTEXW      = 047Ch
+EM_FINDTEXTEX       = 047Ch
+FR_DOWN             = 00000001h
+FR_WHOLEWORD        = 00000002h
+FR_MATCHCASE        = 00000004h
+EM_STREAMIN         = 0449h
+EM_STREAMOUT        = 044Ah
+SF_TEXT             = 0001h
+SF_RTF              = 0002h
+SF_UNICODE          = 0010h
+SFF_SELECTION       = 8000h
+SFF_PLAINRTF        = 4000h
+EM_SCROLLCARET      = 00B7h
+EM_SETMARGINS       = 00D3h
+EM_CANUNDO          = 00C6h
+EM_UNDO             = 00C7h
+EM_EXGETSEL         = 0434h
+EM_EXSETSEL         = 0437h
+EM_SETBKGNDCOLOR    = 0443h
+EM_GETCHARFORMAT    = 043Ah
+EM_SETCHARFORMAT    = 0444h
+EM_GETPARAFORMAT    = 043Dh
+EM_SETPARAFORMAT    = 0447h
+EM_REDO             = 0454h
+EM_GETZOOM          = 04E0h
+EM_SETZOOM          = 04E1h
+EN_CHANGE           = 0300h
+EN_SELCHANGE        = 0702h
+EM_SETEVENTMASK     = 0445h
+EM_GETLINECOUNT     = 00BAh
+EM_LINEINDEX        = 00BBh
+EM_LINELENGTH       = 00C1h
+EM_GETLINE          = 00C4h
+EM_EXLINEFROMCHAR   = 0436h
+ENM_CHANGE          = 00000001h
+ENM_SELCHANGE       = 00080000h
+
+; RichEdit CHARFORMAT2A Constants (sizeof = 116 bytes)
+SCF_SELECTION       = 0001h
+SCF_ALL             = 0004h
+CFM_BOLD            = 00000001h
+CFM_ITALIC          = 00000002h
+CFM_UNDERLINE       = 00000004h
+CFM_STRIKEOUT       = 00000008h
+CFM_SIZE            = 80000000h
+CFM_COLOR           = 40000000h
+CFM_FACE            = 20000000h
+CFM_BACKCOLOR       = 04000000h
+CFE_BOLD            = 00000001h
+CFE_ITALIC          = 00000002h
+CFE_UNDERLINE       = 00000004h
+CFE_STRIKEOUT       = 00000008h
+CFE_AUTOCOLOR       = 40000000h
+CFE_AUTOBACKCOLOR   = 04000000h
+
+; RichEdit PARAFORMAT2 Constants (sizeof = 188 bytes)
+PFM_STARTINDENT     = 00000001h
+PFM_RIGHTINDENT     = 00000002h
+PFM_OFFSET          = 00000004h
+PFM_ALIGNMENT       = 00000008h
+PFM_NUMBERING       = 00000020h
+PFM_SPACEBEFORE     = 00000040h
+PFM_SPACEAFTER      = 00000080h
+PFM_LINESPACING     = 00000100h
+PFA_LEFT            = 0001h
+PFA_RIGHT           = 0002h
+PFA_CENTER          = 0003h
+PFA_JUSTIFY         = 0004h
+PFN_BULLET          = 0001h
+PFN_ARABIC          = 0002h
+
+; Menu Flags
+MF_STRING           = 0000h
+MF_SEPARATOR        = 0800h
+MF_POPUP            = 0010h
+TPM_LEFTALIGN       = 0000h
+TPM_TOPALIGN        = 0000h
+TPM_RETURNCMD       = 0100h
+
+; GDI & DrawText Constants
+TRANSPARENT         = 1
+OPAQUE              = 2
+DT_LEFT             = 0000h
+DT_CENTER           = 0001h
+DT_RIGHT            = 0002h
+DT_VCENTER          = 0004h
+DT_SINGLELINE       = 0020h
+DT_WORDBREAK        = 0010h
+DT_NOPREFIX         = 0800h
+COLOR_BTNFACE       = 15
+GMEM_MOVEABLE       = 0002h
+GMEM_ZEROINIT       = 0040h
+CF_TEXT             = 1
+
+; MessageBox Flags
+MB_OK               = 0000h
+MB_ICONINFORMATION  = 0040h
+MB_ICONWARNING      = 0030h
+
+; ============================================================================
+; Control IDs
+; ============================================================================
+ID_RIBBON_TABS      = 100
+ID_STATUSBAR        = 101
+ID_EDITOR           = 102
+ID_RULER_BAR        = 103
+ID_EDIT_SEARCH      = 104
+ID_BTN_SEARCH_GO    = 105
+ID_COMBO_FONT       = 106
+ID_COMBO_SIZE       = 107
+ID_VSCROLLBAR       = 108
+
+; Home Tab Groups & Buttons (200..249)
+ID_GRP_UNDO         = 200
+ID_BTN_SAVE         = 201
+ID_BTN_UNDO         = 202
+ID_BTN_REDO         = 203
+
+ID_GRP_CLIPBOARD    = 204
+ID_BTN_PASTE        = 205
+ID_BTN_CUT          = 206
+ID_BTN_COPY         = 207
+ID_BTN_PAINTER      = 208
+
+ID_GRP_FONT         = 209
+ID_BTN_FONT_INC     = 210
+ID_BTN_FONT_DEC     = 211
+ID_BTN_CLEAR_FMT    = 212
+ID_BTN_BOLD         = 213
+ID_BTN_ITALIC       = 214
+ID_BTN_UNDERLINE    = 215
+ID_BTN_STRIKE       = 216
+ID_BTN_HIGHLIGHT    = 217
+ID_BTN_FONT_COLOR   = 218
+
+ID_GRP_PARAGRAPH    = 219
+ID_BTN_ALIGN_LEFT   = 220
+ID_BTN_ALIGN_CENTER = 221
+ID_BTN_ALIGN_RIGHT  = 222
+ID_BTN_ALIGN_JUST   = 223
+ID_BTN_BULLETS      = 224
+ID_BTN_NUMBERING    = 225
+ID_BTN_INDENT_DEC   = 226
+ID_BTN_INDENT_INC   = 227
+ID_BTN_LINE_SPACE   = 228
+
+ID_GRP_STYLES       = 230
+ID_BTN_STYLE_NORM   = 231
+ID_BTN_STYLE_NOSP   = 232
+ID_BTN_STYLE_H1     = 233
+ID_BTN_STYLE_H2     = 234
+ID_BTN_STYLE_H3     = 235
+
+ID_GRP_EDITING      = 240
+ID_BTN_FIND         = 241
+ID_BTN_REPLACE      = 242
+ID_BTN_SELECT_ALL   = 243
+
+; Insert Tab Groups & Buttons (300..339)
+ID_GRP_INS_PAGES    = 300
+ID_BTN_INS_COVER    = 301
+ID_BTN_INS_BLANK    = 302
+ID_BTN_INS_BREAK    = 303
+
+ID_GRP_INS_TABLES   = 304
+ID_BTN_INS_TABLE    = 305
+
+ID_GRP_INS_ILLUST   = 306
+ID_BTN_INS_PICTURE  = 307
+ID_BTN_INS_SHAPES   = 308
+
+ID_GRP_INS_LINKS    = 309
+ID_BTN_INS_LINK     = 310
+ID_BTN_INS_BOOKMARK = 311
+
+ID_GRP_INS_HDRFTR   = 312
+ID_BTN_INS_HEADER   = 313
+ID_BTN_INS_FOOTER   = 314
+ID_BTN_INS_PAGENUM  = 315
+
+ID_GRP_INS_TEXT     = 316
+ID_BTN_INS_DATE     = 317
+ID_BTN_INS_SYMBOL   = 318
+ID_BTN_INS_HRULE    = 319
+ID_BTN_INS_EQUATION = 320
+ID_BTN_INS_FORMULA  = 321
+
+; Layout Tab Groups & Buttons (400..429)
+ID_GRP_LAY_SETUP    = 400
+ID_BTN_LAY_MARGINS  = 401
+ID_BTN_LAY_ORIENT   = 402
+ID_BTN_LAY_SIZE     = 403
+ID_BTN_LAY_COLS     = 404
+
+ID_GRP_LAY_PARA     = 405
+ID_BTN_LAY_IND_L    = 406
+ID_BTN_LAY_IND_R    = 407
+ID_BTN_LAY_SPC_BEF  = 408
+ID_BTN_LAY_SPC_AFT  = 409
+
+ID_GRP_LAY_PAGEBG   = 410
+ID_BTN_LAY_BG_WHITE = 411
+ID_BTN_LAY_BG_SEPIA = 412
+ID_BTN_LAY_BG_MINT  = 413
+
+; References Tab Groups & Buttons (500..529)
+ID_GRP_REF_TOC      = 500
+ID_BTN_REF_TOC      = 501
+ID_BTN_REF_ADD_TXT  = 502
+ID_BTN_REF_UPD_TOC  = 503
+
+ID_GRP_REF_FOOTNOTE = 504
+ID_BTN_REF_FOOTNOTE = 505
+ID_BTN_REF_ENDNOTE  = 506
+
+ID_GRP_REF_CIT      = 507
+ID_BTN_REF_CITE     = 508
+ID_BTN_REF_BIBLIO   = 509
+ID_BTN_REF_CAPTION  = 510
+
+; Review Tab Groups & Buttons (600..629)
+ID_GRP_REV_PROOF    = 600
+ID_BTN_REV_SPELL    = 601
+ID_BTN_REV_THESAUR  = 602
+ID_BTN_REV_WORDCNT  = 603
+
+ID_GRP_REV_SPEECH   = 604
+ID_BTN_REV_READ     = 605
+ID_BTN_REV_ACCESS   = 606
+
+ID_GRP_REV_COMMENTS = 607
+ID_BTN_REV_NEW_CMT  = 608
+ID_BTN_REV_DEL_CMT  = 609
+
+ID_GRP_REV_TRACK    = 610
+ID_BTN_REV_TRACK    = 611
+ID_BTN_REV_ACCEPT   = 612
+
+; View Tab Groups & Buttons (700..729)
+ID_GRP_VIEW_VIEWS   = 700
+ID_BTN_VIEW_READ    = 701
+ID_BTN_VIEW_PRINT   = 702
+ID_BTN_VIEW_WEB     = 703
+
+ID_GRP_VIEW_SHOW    = 704
+ID_BTN_VIEW_RULER   = 705
+ID_BTN_VIEW_NAVPANE = 706
+
+ID_GRP_VIEW_ZOOM    = 707
+ID_BTN_VIEW_ZOOM_IN = 708
+ID_BTN_VIEW_ZOOM_OUT= 709
+ID_BTN_VIEW_ZOOM100 = 710
+ID_BTN_VIEW_PAGEW   = 711
+
+; Help Tab Groups & Buttons (800..819)
+ID_GRP_HELP_INFO    = 800
+ID_BTN_HELP_GUIDE   = 801
+ID_BTN_HELP_KEYS    = 802
+ID_BTN_HELP_ASM     = 803
+ID_BTN_HELP_DEMO    = 804
+ID_BTN_HELP_ABOUT   = 805
+
+; Menu Command IDs (1000..1099)
+ID_MENU_NEW         = 1001
+ID_MENU_OPEN        = 1002
+ID_MENU_OPEN_DEMO   = 1003
+ID_MENU_SAVE        = 1004
+ID_MENU_SAVEAS      = 1005
+ID_MENU_PRINT       = 1006
+ID_MENU_EXIT        = 1007
+ID_MENU_EXPORT_PDF  = 1008
+
+ID_MENU_UNDO        = 1010
+ID_MENU_REDO        = 1011
+ID_MENU_CUT         = 1012
+ID_MENU_COPY        = 1013
+ID_MENU_PASTE       = 1014
+ID_MENU_CLEAR       = 1015
+ID_MENU_SELECT_ALL  = 1016
+ID_MENU_FIND        = 1017
+ID_MENU_REPLACE     = 1018
+
+; Find and Replace Dialog Control IDs
+ID_FIND_BTN_NEXT        = 4101
+ID_FIND_BTN_REPLACE     = 4102
+ID_FIND_BTN_REPLACEALL  = 4103
+ID_FIND_BTN_CLOSE       = 4104
+ID_FIND_EDIT_FIND       = 4105
+ID_FIND_EDIT_REPLACE    = 4106
+ID_FIND_CHK_CASE        = 4107
+ID_FIND_CHK_WORD        = 4108
+ID_FIND_STATIC_STATUS   = 4109
+
+ID_MENU_VIEW_RULER  = 1020
+ID_MENU_ZOOM_IN     = 1021
+ID_MENU_ZOOM_OUT    = 1022
+ID_MENU_ZOOM_100    = 1023
+
+ID_MENU_INS_BREAK   = 1030
+ID_MENU_INS_TABLE   = 1031
+ID_MENU_INS_DATE    = 1032
+ID_MENU_INS_SYMBOL  = 1033
+ID_MENU_INS_TOC     = 1034
+ID_MENU_INS_COMMENT = 1035
+ID_MENU_INS_EQUATION = 1036
+ID_MENU_INS_FORMULA  = 1037
+ID_MENU_INS_PICTURE  = 1038
+
+ID_MENU_FMT_BOLD    = 1040
+ID_MENU_FMT_ITALIC  = 1041
+ID_MENU_FMT_UNDER   = 1042
+ID_MENU_FMT_STRIKE  = 1043
+ID_MENU_FMT_INC     = 1044
+ID_MENU_FMT_DEC     = 1045
+ID_MENU_ALIGN_L     = 1046
+ID_MENU_ALIGN_C     = 1047
+ID_MENU_ALIGN_R     = 1048
+ID_MENU_ALIGN_J     = 1049
+ID_MENU_BULLETS     = 1050
+ID_MENU_FONT_COLOR  = 1051
+ID_MENU_HIGHLIGHT   = 1052
+ID_MENU_FONT_DLG    = 1053
+ID_MENU_PARA_DLG    = 1054
+ID_MENU_LSPC_10     = 1055
+ID_MENU_LSPC_115    = 1056
+ID_MENU_LSPC_15     = 1057
+ID_MENU_LSPC_20     = 1058
+ID_MENU_SPC_BEF     = 1059
+ID_MENU_SPC_AFT     = 1065
+
+; Paragraph Dialog Control IDs
+ID_PARA_COMBO_ALIGN     = 4201
+ID_PARA_COMBO_IND_L     = 4202
+ID_PARA_COMBO_IND_R     = 4203
+ID_PARA_COMBO_SPECIAL   = 4204
+ID_PARA_COMBO_SPC_BEF   = 4205
+ID_PARA_COMBO_SPC_AFT   = 4206
+ID_PARA_COMBO_LSPC      = 4207
+ID_PARA_BTN_OK          = 4208
+ID_PARA_BTN_CANCEL      = 4209
+
+; Font Dialog Control IDs
+ID_FONT_COMBO_FAMILY    = 4231
+ID_FONT_COMBO_STYLE     = 4232
+ID_FONT_COMBO_SIZE      = 4233
+ID_FONT_CHK_STRIKE      = 4234
+ID_FONT_CHK_UNDER       = 4235
+ID_FONT_BTN_COLOR       = 4236
+ID_FONT_STATIC_PREVIEW  = 4237
+ID_FONT_BTN_OK          = 4238
+ID_FONT_BTN_CANCEL      = 4239
+
+ID_MENU_WORD_COUNT  = 1060
+ID_MENU_ASM_BENCH   = 1061
+ID_MENU_SHORTCUTS   = 1062
+ID_MENU_ASM_INFO    = 1063
+ID_MENU_ABOUT       = 1064
+
+; Page Layout & Orientation
+ID_MENU_ORIENT_PORTRAIT   = 1071
+ID_MENU_ORIENT_LANDSCAPE  = 1072
+ID_MENU_MRG_NORMAL        = 1073
+ID_MENU_MRG_NARROW        = 1074
+ID_MENU_MRG_WIDE          = 1075
+
+; Table Types, Layouts & Borders
+ID_MENU_TBL_DIALOG        = 1080
+ID_MENU_TBL_STANDARD      = 1081
+ID_MENU_TBL_NO_BORDERS    = 1082
+ID_MENU_TBL_MERGED_HDR    = 1083
+ID_MENU_TBL_ASYM_FORM     = 1084
+ID_MENU_TBL_HORIZONTAL    = 1085
+ID_MENU_TBL_OUTLINE       = 1086
+ID_MENU_TBL_MERGED_ROWS   = 1087
+ID_MENU_TBL_COMPLEX       = 1088
+ID_MENU_TBL_DOUBLE        = 1101
+ID_MENU_TBL_DOTTED        = 1102
+ID_MENU_TBL_DASHED        = 1103
+ID_MENU_TBL_THICK         = 1104
+ID_MENU_TBL_WAVY          = 1105
+ID_MENU_HIGHLIGHT_CUSTOM  = 1100
+
+; Equations & LaTeX Formula Presets
+ID_MENU_EDIT_EQUATION     = 1089
+ID_MENU_EQ_DIALOG         = 1090
+ID_MENU_EQ_QUADRATIC      = 1091
+ID_MENU_EQ_EULER          = 1092
+ID_MENU_EQ_CIRCLE         = 1093
+ID_MENU_EQ_PYTHAGORAS     = 1094
+ID_MENU_EQ_ENERGY         = 1095
+ID_MENU_EQ_INTEGRAL       = 1096
+ID_MENU_EQ_SUM            = 1097
+ID_MENU_EQ_FRACTION       = 1098
+ID_MENU_EQ_RADICAL        = 1099
+
+; Equation Dialog Control IDs (2000..2105)
+ID_EQ_CB_PRESET           = 2000
+ID_EQ_PRE_QUAD            = 2001
+ID_EQ_PRE_EULER           = 2002
+ID_EQ_PRE_CIRCLE          = 2003
+ID_EQ_PRE_PYTHAGORAS      = 2004
+ID_EQ_PRE_ENERGY          = 2005
+ID_EQ_PRE_INTEGRAL        = 2006
+ID_EQ_PRE_SUM             = 2007
+ID_EQ_PRE_FRACTION        = 2008
+ID_EQ_PRE_RADICAL         = 2009
+
+ID_EQ_STR_FRAC            = 2010
+ID_EQ_STR_POW             = 2011
+ID_EQ_STR_SUB             = 2012
+ID_EQ_STR_SQRT            = 2013
+ID_EQ_STR_INT             = 2014
+ID_EQ_STR_SUM             = 2015
+ID_EQ_STR_PAREN           = 2016
+ID_EQ_STR_LIM             = 2017
+
+ID_EQ_SYM_PI              = 2020
+ID_EQ_SYM_PM              = 2021
+ID_EQ_SYM_SQRT            = 2022
+ID_EQ_SYM_INF             = 2023
+ID_EQ_SYM_INT             = 2024
+ID_EQ_SYM_SUM             = 2025
+ID_EQ_SYM_LE              = 2026
+ID_EQ_SYM_GE              = 2027
+ID_EQ_SYM_NE              = 2028
+ID_EQ_SYM_APPROX          = 2029
+ID_EQ_SYM_TIMES           = 2030
+ID_EQ_SYM_DIV             = 2031
+ID_EQ_SYM_ALPHA           = 2032
+ID_EQ_SYM_BETA            = 2033
+ID_EQ_SYM_THETA           = 2034
+ID_EQ_SYM_LAMBDA          = 2035
+
+ID_EQ_EDIT_LATEX          = 2050
+ID_EQ_EDIT_UNI            = 2051
+ID_EQ_PREVIEW             = 2052
+
+ID_EQ_STR_BASE            = 2060
+ID_EQ_TAB_SYMBOLS         = 2078
+ID_EQ_SYM_BASE            = 2080
+ID_EQ_CHK_DISPLAY         = 2098
+
+ID_EQ_BTN_INSERT          = 2100
+ID_EQ_BTN_COPY            = 2101
+ID_EQ_BTN_CANCEL          = 2102
+
+; Table Dialog Control IDs (2201..2221)
+ID_TBL_EDIT_ROWS          = 2201
+ID_TBL_BTN_DEC_R          = 2202
+ID_TBL_BTN_INC_R          = 2203
+ID_TBL_EDIT_COLS          = 2204
+ID_TBL_BTN_DEC_C          = 2205
+ID_TBL_BTN_INC_C          = 2206
+ID_TBL_CB_BORDERS         = 2207
+ID_TBL_CB_STYLE           = 2208
+ID_TBL_CB_LAYOUT          = 2209
+ID_TBL_CHK_HEADER         = 2210
+ID_TBL_LBL_SUMMARY        = 2211
+ID_TBL_SPIN_ROWS          = 2212
+ID_TBL_SPIN_COLS          = 2213
+ID_TBL_CHK_GRID           = 2214
+ID_TBL_BTN_INSERT         = 2220
+ID_TBL_BTN_CANCEL         = 2221
+
+; Additional Win32 Messages & Styles for Dialogs
+WM_CTLCOLORBTN            = 0135h
+WM_MOUSEMOVE              = 0200h
+WM_LBUTTONDOWN            = 0201h
+WM_LBUTTONUP              = 0202h
+TCM_INSERTITEMW           = 133Eh
+UDM_SETBUDDY              = 0469h
+UDM_SETRANGE32            = 046Fh
+UDM_SETPOS32              = 0471h
+UDM_GETPOS32              = 0472h
+
+; ============================================================================
+; Menu 16x16 Vector Glyph Types
+; ============================================================================
+ICO_NEW             = 1
+ICO_OPEN            = 2
+ICO_OPEN_DEMO       = 3
+ICO_SAVE            = 4
+ICO_SAVEAS          = 5
+ICO_PRINT           = 6
+ICO_EXIT            = 7
+ICO_UNDO            = 8
+ICO_REDO            = 9
+ICO_CUT             = 10
+ICO_COPY            = 11
+ICO_PASTE           = 12
+ICO_CLEAR_FMT       = 13
+ICO_SELECT_ALL      = 14
+ICO_FIND            = 15
+ICO_RULER           = 16
+ICO_ZOOM_IN         = 17
+ICO_ZOOM_OUT        = 18
+ICO_ZOOM_100        = 19
+ICO_PAGE_BREAK      = 20
+ICO_TABLE           = 21
+ICO_DATE            = 22
+ICO_SYMBOL          = 23
+ICO_TOC             = 24
+ICO_COMMENT         = 25
+ICO_BOLD            = 26
+ICO_ITALIC          = 27
+ICO_UNDER           = 28
+ICO_STRIKE          = 29
+ICO_FINC            = 30
+ICO_FDEC            = 31
+ICO_ALIGN_L         = 32
+ICO_ALIGN_C         = 33
+ICO_ALIGN_R         = 34
+ICO_ALIGN_J         = 35
+ICO_BULLETS         = 36
+ICO_FONT_COLOR      = 37
+ICO_HIGHLIGHT       = 38
+ICO_WORD_COUNT      = 39
+ICO_BENCHMARK       = 40
+ICO_SHORTCUTS       = 41
+ICO_ASM_INFO        = 42
+ICO_ABOUT           = 43
+ICO_H1              = 44
+ICO_NORM            = 45
+ICO_EQUATION        = 46
+ICO_FORMULA         = 47
+

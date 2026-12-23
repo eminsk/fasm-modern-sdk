@@ -76,6 +76,8 @@ fasm-modern-sdk/
 │   └── fasmg/                    # FASM 2 CALM core engine sources
 ├── examples/
 │   ├── StackOverflowSearchPro/   # Reference desktop application (~202 KB, pure FASM + SDK)
+│   ├── DocxViewerPro/            # Native Word 365 / DOCX & OOXML viewer (~272 KB GUI + 2.5 KB DLL)
+│   ├── XlsxViewerPro/            # Native Excel / XLSX viewer & SIMD math suite (~751 KB GUI + 2.5 KB DLL)
 │   └── MinimalFluentApp/         # Ultra-lightweight template application (~3 KB)
 ├── .github/workflows/
 │   └── release.yml               # CI/CD automated build and cross-platform release pipeline

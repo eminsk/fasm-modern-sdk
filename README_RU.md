@@ -75,6 +75,8 @@ fasm-modern-sdk/
 │   └── fasmg/                    # Исходники FASM 2 (CALM engine)
 ├── examples/
 │   ├── StackOverflowSearchPro/   # Эталонный настольный клиент (~202 KB, чистый FASM + SDK)
+│   ├── DocxViewerPro/            # Нативный просмотрщик DOCX/OOXML (~272 KB GUI + 2.5 KB DLL)
+│   ├── XlsxViewerPro/            # Нативный просмотрщик XLSX и SIMD-движок (~751 KB GUI + 2.5 KB DLL)
 │   └── MinimalFluentApp/         # Минимальное стартовое приложение (~3 KB)
 ├── .github/workflows/
 │   └── release.yml               # CI/CD: автосборка и публикация релизов Windows/Linux/Mac
