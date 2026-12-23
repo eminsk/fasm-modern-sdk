@@ -63,6 +63,12 @@ fasm-modern-sdk/
 │   ├── json_fast.inc             # Zero-allocation парсер JSON
 │   ├── syntax_color.inc          # Подсветка синтаксиса (Python, C++, Rust, JS)
 │   ├── data_structures.inc       # Dict (FNV-1a), List, String методы
+│   ├── zlib_fast.inc             # CRC-32, Adler-32, распаковка RFC 1950/1951/1952 (DEFLATE/gzip)
+│   ├── zip_ooxml.inc             # Zero-CRT чтение и распаковка ZIP/OOXML в памяти
+│   ├── xml_fast.inc              # Декодирование XML-сущностей, атрибуты, текст DOCX/OOXML
+│   ├── xlsx_ooxml.inc            # Чистый x86-64 парсер таблиц OOXML (.xlsx)
+│   ├── numpy_fast.inc            # SSE2 float64 векторные и матричные операции
+│   ├── pygame_win64.inc          # Win32/GDI32/WINMM 2D-движок графики и звука
 │   ├── core/                     # Базовые заголовки Win64 (win64a.inc)
 │   └── fasmg/                    # Заголовки FASM 2
 ├── src/                          # Исходный код FASM (самокомпиляция)

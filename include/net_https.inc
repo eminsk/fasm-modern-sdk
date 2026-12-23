@@ -4,11 +4,11 @@
 ; High-performance HTTPS GET/POST client via WININET.DLL with TLS 1.3
 ; ==============================================================================
 
-proc HttpsGet uses rbx rsi rdi r12, pUrl, pUserAgent, pOutBuf, maxBytes
+proc HttpsGet uses rbx rsi rdi r12 r13, pUrl, pUserAgent, pOutBuf, maxBytes
         ; RCX = pUrl (e.g. "https://api.stackexchange.com/2.3/...")
         ; RDX = pUserAgent
         ; R8  = pOutBuf (allocated buffer for response)
-        ; R9  = maxBytes (buffer size)
+        ; R9  = maxBytes (buffer size, including trailing NUL byte)
         ; Returns RAX = bytes read (0 on error)
         mov     rsi, rcx
         mov     rbx, rdx
@@ -19,6 +19,9 @@ proc HttpsGet uses rbx rsi rdi r12, pUrl, pUserAgent, pOutBuf, maxBytes
         jz      .net_err
         test    rdi, rdi
         jz      .net_err
+        test    r12, r12
+        jz      .net_err
+        dec     r12                     ; reserve 1 byte for NUL terminator
 
         ; 1. InternetOpen
         invoke  InternetOpen, rbx, 1, 0, 0, 0 ; INTERNET_OPEN_TYPE_DIRECT
@@ -34,23 +37,41 @@ proc HttpsGet uses rbx rsi rdi r12, pUrl, pUserAgent, pOutBuf, maxBytes
         jz      .close_internet
         mov     rsi, rax                ; rsi = hUrl
 
-        ; 3. InternetReadFile
+        ; 3. Loop InternetReadFile until EOF or buffer full
+        xor     r13, r13                ; total bytes read
         sub     rsp, 16
-        mov     qword [rsp], 0
+.read_loop:
+        test    r12, r12
+        jz      .read_done
+        mov     r8, r12
+        mov     rax, 7FFFFFFFh
+        cmp     r8, rax
+        jbe     @f
+        mov     r8, rax
+@@:
+        mov     dword [rsp], 0
         lea     r9, [rsp]               ; &bytesRead
-        invoke  InternetReadFile, rsi, rdi, r12, r9
-        mov     rax, [rsp]              ; bytes read
+        invoke  InternetReadFile, rsi, rdi, r8d, r9
+        test    eax, eax
+        jz      .read_done
+        mov     eax, dword [rsp]        ; bytes read this chunk
+        test    eax, eax
+        jz      .read_done
+        add     rdi, rax
+        add     r13, rax
+        sub     r12, rax
+        jmp     .read_loop
+.read_done:
         add     rsp, 16
 
         ; Null-terminate response
-        mov     byte [rdi + rax], 0
-        push    rax                     ; save total bytes read
+        mov     byte [rdi], 0
 
         ; Close handles
         invoke  InternetCloseHandle, rsi
         invoke  InternetCloseHandle, rbx
 
-        pop     rax
+        mov     rax, r13
         ret
 
 .close_internet:

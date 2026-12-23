@@ -23,6 +23,7 @@ proc JsonGetStr uses rbx rsi rdi r12 r13, pJson, pKey, pOutBuf, maxLen
         jz      .not_found
         test    r12, r12
         jz      .not_found
+        dec     r12                     ; reserve 1 byte for NUL terminator
 
         ; Calculate key length
         mov     rcx, rbx
@@ -67,26 +68,49 @@ proc JsonGetStr uses rbx rsi rdi r12 r13, pJson, pKey, pOutBuf, maxLen
         jne     .key_mismatch
 
         ; Match confirmed
-        pop     rbx
+        pop     rbx                     ; restore saved pKey in case ':' is absent
         pop     rax                     ; discard saved rsi
         inc     rsi                     ; skip closing quote
 
-        ; Find colon ':'
+        ; Require ':' after optional whitespace (otherwise this quote was a value, not a key)
 .find_colon:
         mov     al, [rsi]
         test    al, al
         jz      .not_found
-        inc     rsi
+        cmp     al, ' '
+        je      .fc_ws
+        cmp     al, 9
+        je      .fc_ws
+        cmp     al, 13
+        je      .fc_ws
+        cmp     al, 10
+        je      .fc_ws
         cmp     al, ':'
-        jne     .find_colon
+        je      .fc_found
+        jmp     .scan_key
+.fc_ws:
+        inc     rsi
+        jmp     .find_colon
+.fc_found:
+        inc     rsi                     ; skip ':'
 
-        ; Skip whitespace until value
+        ; Skip whitespace; value must be a JSON string starting with '"'
 .find_val_quote:
         mov     al, [rsi]
         test    al, al
         jz      .not_found
+        cmp     al, ' '
+        je      .fv_ws
+        cmp     al, 9
+        je      .fv_ws
+        cmp     al, 13
+        je      .fv_ws
+        cmp     al, 10
+        je      .fv_ws
         cmp     al, '"'
         je      .found_val_start
+        jmp     .not_found
+.fv_ws:
         inc     rsi
         jmp     .find_val_quote
 
@@ -114,9 +138,31 @@ proc JsonGetStr uses rbx rsi rdi r12 r13, pJson, pKey, pOutBuf, maxLen
         je      .store_byte
         cmp     al, '\'
         je      .store_byte
+        cmp     al, '/'
+        je      .store_byte
         cmp     al, 'n'
-        jne     .store_byte
+        jne     @f
         mov     al, 10
+        jmp     .store_byte
+@@:
+        cmp     al, 'r'
+        jne     @f
+        mov     al, 13
+        jmp     .store_byte
+@@:
+        cmp     al, 't'
+        jne     @f
+        mov     al, 9
+        jmp     .store_byte
+@@:
+        cmp     al, 'b'
+        jne     @f
+        mov     al, 8
+        jmp     .store_byte
+@@:
+        cmp     al, 'f'
+        jne     .store_byte
+        mov     al, 12
 
 .store_byte:
         mov     [rdi + rcx], al
@@ -205,9 +251,22 @@ proc JsonGetInt uses rbx rsi rdi r12, pJson, pKey, defaultVal
         mov     al, [rsi]
         test    al, al
         jz      .ji_default
-        inc     rsi
+        cmp     al, ' '
+        je      .ji_cws
+        cmp     al, 9
+        je      .ji_cws
+        cmp     al, 13
+        je      .ji_cws
+        cmp     al, 10
+        je      .ji_cws
         cmp     al, ':'
-        jne     .ji_colon
+        je      .ji_cfound
+        jmp     .ji_scan
+.ji_cws:
+        inc     rsi
+        jmp     .ji_colon
+.ji_cfound:
+        inc     rsi
 
 .ji_skip_spaces:
         mov     al, [rsi]
@@ -235,12 +294,14 @@ proc JsonGetInt uses rbx rsi rdi r12, pJson, pKey, defaultVal
 
 .ji_digits:
         xor     rax, rax
+        xor     r10d, r10d              ; sawDigit flag
 .ji_loop:
         movzx   ecx, byte [rsi]
         cmp     cl, '0'
         jb      .ji_done
         cmp     cl, '9'
         ja      .ji_done
+        mov     r10d, 1
         sub     cl, '0'
         imul    rax, 10
         add     rax, rcx
@@ -248,6 +309,8 @@ proc JsonGetInt uses rbx rsi rdi r12, pJson, pKey, defaultVal
         jmp     .ji_loop
 
 .ji_done:
+        test    r10d, r10d
+        jz      .ji_default
         test    r9, r9
         jz      .ji_ret
         neg     rax

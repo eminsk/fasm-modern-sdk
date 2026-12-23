@@ -64,6 +64,12 @@ fasm-modern-sdk/
 │   ├── json_fast.inc             # Zero-allocation SIMD JSON parser
 │   ├── syntax_color.inc          # Realtime syntax highlighter (Python, C++, Rust, JS)
 │   ├── data_structures.inc       # Dictionary (FNV-1a), Vector, and String procedures
+│   ├── zlib_fast.inc             # Pure x86-64 CRC-32, Adler-32, RFC 1950/1951/1952 inflate
+│   ├── zip_ooxml.inc             # Zero-CRT in-memory ZIP reader / entry extractor
+│   ├── xml_fast.inc              # XML entity decoder, attribute parser, DOCX/OOXML text extractor
+│   ├── xlsx_ooxml.inc            # Pure x86-64 OOXML spreadsheet (.xlsx) parser
+│   ├── numpy_fast.inc            # SSE2 float64 vector/matrix primitives
+│   ├── pygame_win64.inc          # Win32/GDI32/WINMM 2D graphics/audio engine
 │   ├── core/                     # Official Win64 headers (win64a.inc, equates, structs)
 │   └── fasmg/                    # FASM 2 headers and CALM macros
 ├── src/                          # FASM self-compiling source tree

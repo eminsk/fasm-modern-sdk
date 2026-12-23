@@ -79,28 +79,44 @@ endp
 
 
 proc FasmDictCreate uses rbx rdi, initialCap
-        ; RCX = initial capacity (power of 2, default 16)
-        ; Returns RAX = dict pointer
-        test    rcx, rcx
-        jnz     @f
+        ; RCX = initial capacity (rounded up to power of 2, minimum 16)
+        ; Returns RAX = dict pointer (0 on allocation failure / overflow)
+        cmp     rcx, 16
+        jae     @f
         mov     rcx, 16
 @@:
+        mov     rax, rcx
+        dec     rax
+        test    rcx, rax
+        jz      .dc_pow2
+        bsr     rcx, rax
+        inc     rcx
+        cmp     rcx, 59
+        jae     .dc_fail
+        mov     rax, 1
+        shl     rax, cl
+        mov     rcx, rax
+.dc_pow2:
         mov     rbx, rcx
         ; Total bytes = 16 (header) + cap * 24
         lea     rax, [rbx + rbx * 2]
         shl     rax, 3
         add     rax, 16
         invoke  VirtualAlloc, 0, rax, 1000h or 2000h, 4 ; MEM_COMMIT|MEM_RESERVE, PAGE_READWRITE
+        test    rax, rax
+        jz      .dc_fail
         mov     [rax], rbx             ; capacity
         mov     qword [rax + 8], 0     ; count = 0
-        ; Zero out entries
+        ; Zero out entries (3 qwords = 24 bytes per entry)
         lea     rdi, [rax + 16]
         lea     rcx, [rbx + rbx * 2]
-        shl     rcx, 1
         push    rax
         xor     eax, eax
         rep     stosq
         pop     rax
+        ret
+.dc_fail:
+        xor     eax, eax
         ret
 endp
 
@@ -118,11 +134,16 @@ proc FasmDictSet uses rbx rsi rdi r12 r13 r14, pDict, pKey, val
         mov     r13, rax               ; hash
 
         mov     r14, [rbx]             ; capacity
+        test    r14, r14
+        jz      .ds_err
         dec     r14                    ; mask
         and     rax, r14               ; slot
         mov     rdi, rax
 
+        xor     r11, r11
 .ds_probe:
+        cmp     r11, [rbx]
+        jge     .ds_err
         lea     rax, [rdi + rdi * 2]
         shl     rax, 3
         lea     rcx, [rbx + 16 + rax]
@@ -135,9 +156,11 @@ proc FasmDictSet uses rbx rsi rdi r12 r13 r14, pDict, pKey, val
         jne     .ds_next
 
         push    rcx
+        push    r11
         mov     rcx, [rcx + 8]
         mov     rdx, rsi
         call    FasmStrCmp
+        pop     r11
         pop     rcx
         test    eax, eax
         jnz     .ds_update
@@ -145,6 +168,7 @@ proc FasmDictSet uses rbx rsi rdi r12 r13 r14, pDict, pKey, val
 .ds_next:
         inc     rdi
         and     rdi, r14
+        inc     r11
         jmp     .ds_probe
 
 .ds_empty:

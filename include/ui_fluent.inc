@@ -37,6 +37,9 @@ macro EnableImmersiveDarkMode hwnd
         align 4
         ..dwDarkVal dd 1
     @@:
+        if ~ hwnd eq rcx
+                mov     rcx, hwnd
+        end if
         lea     r8, [..dwDarkVal]
-        invoke  DwmSetWindowAttribute, hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, r8, 4
+        invoke  DwmSetWindowAttribute, rcx, DWMWA_USE_IMMERSIVE_DARK_MODE, r8, 4
 }
