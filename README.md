@@ -29,14 +29,13 @@
    - Syntax-colored code snippet blocks with language headers and clipboard copy actions.
 
 3. **🌐 Native HTTPS/TLS Networking Stack (`include/net_https.inc`)**:
-   - Direct WinINet HTTPS integration supporting TLS 1.2 and TLS 1.3 protocols.
-   - Hardware-accelerated transparent decompression for `gzip` and `deflate` content encodings.
+   - Direct WinINet HTTP/HTTPS integration (`HttpsGet`, `HttpGetEx`) with TLS 1.2/1.3, timeouts, status code inspection (`HttpQueryInfoA`), and `INTERNET_OPTION_HTTP_DECODING`.
+   - Automatic fallback `gzip` decompression (`HttpMaybeGunzip` via `zlib_fast.inc`) when raw `0x1F 0x8B` bytes are returned.
    - Zero-dependency REST API client for GitHub, Stack Overflow, Telegram, and microservices.
 
-4. **⚡ Zero-Allocation JSON Parser (`include/json_fast.inc`)**:
-   - Ultra-fast string value extraction (`JsonGetStr`) and integer parsing (`JsonGetInt`) with zero heap allocations.
-   - Automated unescaping of string literals and HTML entity decoding.
-   - Sub-microsecond query resolution on modern x86_64 CPUs.
+4. **⚡ Zero-Allocation Depth-Aware JSON Parser (`include/json_fast.inc`)**:
+   - Depth-aware and string-escape-aware key lookup (`JsonFindKey`, `JsonGetStr`, `JsonGetInt`, `JsonGetBool`), array iteration (`JsonArrayFirst`, `JsonArrayNext`), `JsonFindItemEnd`, and `JsonCopyStrVal` with zero heap allocations.
+   - Full `\uXXXX` and UTF-16 surrogate pair decoding to UTF-8.
 
 5. **📦 Native High-Level Data Structures (`include/data_structures.inc`)**:
    - **Hash Table (Dictionary)**: 64-bit FNV-1a hash algorithm with $O(1)$ lookup, insertion, and deletion.
@@ -76,7 +75,7 @@ fasm-modern-sdk/
 │   ├── fasm1/                    # FASM 1.73.36 sources (WIN32, LINUX/X64, LIBC)
 │   └── fasmg/                    # FASM 2 CALM core engine sources
 ├── examples/
-│   ├── StackOverflowSearchPro/   # Reference desktop application (~189 KB, pure FASM)
+│   ├── StackOverflowSearchPro/   # Reference desktop application (~202 KB, pure FASM + SDK)
 │   └── MinimalFluentApp/         # Ultra-lightweight template application (~3 KB)
 ├── .github/workflows/
 │   └── release.yml               # CI/CD automated build and cross-platform release pipeline

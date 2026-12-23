@@ -27,15 +27,14 @@
    - Кастомные карточки списков с бейджами ответов (`[✓ 1 ans]`), счетчиками просмотров (`1.1k views`), рейтингом и тегами.
    - Контейнеры блоков кода с моноширинным шрифтом, бейджем языка (`Python`) и кнопкой копирования.
 
-3. **🌐 Нативный сетевой стек HTTPS/TLS (`include/net_https.inc`)**:
-   - Прямой вызов WinINet HTTPS с протоколами TLS 1.2 / TLS 1.3.
-   - Автоматическая аппаратная распаковка `gzip` и `deflate`.
+3. **🌐 Нативный сетевой стек HTTP/HTTPS (`include/net_https.inc`)**:
+   - Прямой вызов WinINet (`HttpsGet`, `HttpGetEx`) с TLS 1.2 / TLS 1.3, таймаутами, чтением HTTP-кода ответа (`HttpQueryInfoA`) и `INTERNET_OPTION_HTTP_DECODING`.
+   - Резервная распаковка `gzip` (`HttpMaybeGunzip` поверх `zlib_fast.inc`) по сигнатуре `0x1F 0x8B`.
    - Поддержка REST API (Stack Overflow, GitHub, Telegram, пользовательские микросервисы).
 
-4. **⚡ Zero-Allocation JSON Parser (`include/json_fast.inc`)**:
-   - Извлечение строковых значений (`JsonGetStr`) и чисел (`JsonGetInt`) без аллокаций памяти.
-   - Декодирование экранированных последовательностей и HTML-сущностей.
-   - Выполнение запросов за доли микросекунды.
+4. **⚡ Zero-Allocation Depth-Aware JSON Parser (`include/json_fast.inc`)**:
+   - Поиск ключей с учётом вложенности и экранирования строк (`JsonFindKey`, `JsonGetStr`, `JsonGetInt`, `JsonGetBool`), обход массивов (`JsonArrayFirst`, `JsonArrayNext`), `JsonFindItemEnd` и `JsonCopyStrVal` без аллокаций памяти.
+   - Полное декодирование `\uXXXX` и суррогатных пар UTF-16 в UTF-8.
 
 5. **📦 Нативные структуры данных Python (`include/data_structures.inc`)**:
    - **Хэш-таблицы (Dictionary)**: 64-битный хэш FNV-1a, $O(1)$ поиск, добавление, удаление и размер.
@@ -75,7 +74,7 @@ fasm-modern-sdk/
 │   ├── fasm1/                    # Исходники FASM 1.73.36 (WIN32, LINUX/X64, LIBC)
 │   └── fasmg/                    # Исходники FASM 2 (CALM engine)
 ├── examples/
-│   ├── StackOverflowSearchPro/   # Эталонный настольный клиент (~189 KB, чистый FASM)
+│   ├── StackOverflowSearchPro/   # Эталонный настольный клиент (~202 KB, чистый FASM + SDK)
 │   └── MinimalFluentApp/         # Минимальное стартовое приложение (~3 KB)
 ├── .github/workflows/
 │   └── release.yml               # CI/CD: автосборка и публикация релизов Windows/Linux/Mac
